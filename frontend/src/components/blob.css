@@ -1,0 +1,58 @@
+.blob-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  background: linear-gradient(
+    135deg, 
+    #3b82f6 0%, 
+    #8b5cf6 50%, 
+    #ec4899 100%
+  );
+  width: 600px;
+  height: 600px;
+  animation: morph 8s ease-in-out infinite, spin 16s linear infinite;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  box-shadow: 
+    0 0 80px rgba(139, 92, 246, 0.4),
+    inset 0 0 50px rgba(255, 255, 255, 0.2);
+  filter: blur(25px); /* Soft glow edge */
+  opacity: 0.6;
+}
+
+.blob-secondary {
+  width: 450px;
+  height: 450px;
+  background: linear-gradient(
+    135deg, 
+    #06b6d4 0%, 
+    #3b82f6 50%, 
+    #6366f1 100%
+  );
+  animation: morph 12s ease-in-out infinite reverse, spin 20s linear infinite reverse;
+  opacity: 0.5;
+  filter: blur(35px);
+}
+
+@keyframes morph {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

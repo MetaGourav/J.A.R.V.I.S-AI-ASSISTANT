@@ -1,0 +1,77 @@
+.main-viewport {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #020617;
+  position: relative;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* This allows the widgets to be moved freely */
+.draggable-widget {
+  position: absolute;
+  z-index: 100;
+  cursor: grab;
+}
+
+.draggable-widget:active {
+  cursor: grabbing;
+  z-index: 1000; /* Bring the one being dragged to the front */
+}
+
+.blob-anchor {
+  position: absolute;
+  z-index: 150;
+}
+
+.terminal-dock {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 900px;
+  pointer-events: auto;
+  z-index: 200;
+}
+
+/* Save button styling */
+.save-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-family: 'Orbitron', sans-serif;
+  margin-top: 10px;
+}
+
+.context-menu-btn {
+  background: transparent;
+  color: #00ffe1;
+  border: none;
+  padding: 10px 15px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+  border-radius: 4px;
+}
+
+.context-menu-btn:hover {
+  background: rgba(0, 255, 225, 0.1);
+}
+
+.context-menu-btn:first-child {
+  border-bottom: 1px solid rgba(0, 255, 225, 0.2);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
